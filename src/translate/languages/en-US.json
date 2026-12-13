@@ -217,9 +217,7 @@
     "evoai": "EvoAI",
     "evolutionBot": "Evolution Bot",
     "flowise": "Flowise",
-    "documentation": "Documentation",
-    "postman": "Postman",
-    "discord": "Discord"
+    "documentation": "Documentation"
   },
   "toast": {
     "instance": {

@@ -1,15 +1,14 @@
 import { Button } from "@evoapi/design-system/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@evoapi/design-system/card";
 import { Badge } from "@evoapi/design-system/badge";
-import { ArrowRight, Github, Globe, Mail, Shield } from "lucide-react";
+import { ArrowRight, BookOpen, Github, Shield } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useTheme } from "@/components/theme-provider";
+import { DOCS_URL, GITHUB_URL, LOGO_SRC } from "@/lib/links";
 import { ModeToggle } from "@/components/mode-toggle";
 import { LanguageToggle } from "@/components/language-toggle";
 
 export default function Home() {
   const navigate = useNavigate();
-  const { theme } = useTheme();
 
   const handleGoToManager = () => {
     navigate("/manager");
@@ -21,7 +20,7 @@ export default function Home() {
       <header className="flex items-center justify-between px-4 py-2">
         <div className="flex items-center">
           <img
-            src={theme === "dark" ? "https://evolution-api.com/files/evo/evolution-logo-white.svg" : "https://evolution-api.com/files/evo/evolution-logo.svg"}
+            src={LOGO_SRC}
             alt="Evolution API Logo"
             className="h-8"
           />
@@ -38,7 +37,7 @@ export default function Home() {
           <div className="text-center mb-12">
             <div className="flex items-center justify-center mb-6">
               <img
-                src={theme === "dark" ? "https://evolution-api.com/files/evo/evolution-logo-white.svg" : "https://evolution-api.com/files/evo/evolution-logo.svg"}
+                src={LOGO_SRC}
                 alt="Evolution Manager Logo"
                 className="h-10"
               />
@@ -90,9 +89,9 @@ export default function Home() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid md:grid-cols-3 gap-4">
+              <div className="grid md:grid-cols-2 gap-4">
                 <a
-                  href="https://github.com/evolution-foundation/evolution-manager-v2"
+                  href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 p-4 rounded-lg border border-border hover:bg-accent transition-colors"
@@ -105,26 +104,15 @@ export default function Home() {
                 </a>
 
                 <a
-                  href="https://evolutionfoundation.com.br"
+                  href={DOCS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 p-4 rounded-lg border border-border hover:bg-accent transition-colors"
                 >
-                  <Globe className="w-5 h-5 text-muted-foreground" />
+                  <BookOpen className="w-5 h-5 text-muted-foreground" />
                   <div>
-                    <div className="font-medium text-foreground">Website</div>
-                    <div className="text-sm text-muted-foreground">Official site</div>
-                  </div>
-                </a>
-
-                <a
-                  href="mailto:suporte@evofoundation.com.br"
-                  className="flex items-center gap-3 p-4 rounded-lg border border-border hover:bg-accent transition-colors"
-                >
-                  <Mail className="w-5 h-5 text-muted-foreground" />
-                  <div>
-                    <div className="font-medium text-foreground">Contact</div>
-                    <div className="text-sm text-muted-foreground">Get support</div>
+                    <div className="font-medium text-foreground">Docs</div>
+                    <div className="text-sm text-muted-foreground">Documentation</div>
                   </div>
                 </a>
               </div>

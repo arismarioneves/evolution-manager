@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
+import { GITHUB_URL, DOCS_URL } from "@/lib/links";
 import { useVerifyServer } from "@/lib/queries/auth/verifyServer";
 import { getProvider, getToken, TOKEN_ID } from "@/lib/queries/token";
 
@@ -17,22 +18,8 @@ function Footer() {
   const version = useMemo(() => serverInfo?.version, [serverInfo]);
 
   const links = [
-    {
-      name: "Discord",
-      url: "https://evolution-api.com/discord",
-    },
-    {
-      name: "Postman",
-      url: "https://evolution-api.com/postman",
-    },
-    {
-      name: "GitHub",
-      url: "https://github.com/EvolutionAPI/evolution-api",
-    },
-    {
-      name: "Docs",
-      url: "https://docs.evolutionfoundation.com.br/",
-    },
+    { name: "GitHub", url: GITHUB_URL },
+    { name: "Docs", url: DOCS_URL },
   ];
 
   return (
